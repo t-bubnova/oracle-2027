@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Report 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: playful New Year oracle dressed as a serious analytics report
+   IDEA an observatory printout: star chart crossed with a quarterly data report
+   PICTURE the duck oracle in headphones and star-gazer hat, holding a crystal ball with a rising chart, under a winter sky
+   COLOUR fixed night palette: deep pine ground, mint support, coral accent
+   TYPE Unbounded for titles and big figures + Manrope for text
+   LAYOUT one mobile column up to 560px; title, picture, legend, button; quiz one question per screen */
+.glass{border:2px solid #e0ab45;box-shadow:inset 0 0 0 4px #061019,inset 0 0 0 5.5px rgba(111,242,196,.35)}
+:root{color-scheme:dark;--gold:#e0ab45;--bg:#061019;--panel:#0c2a33;--line:#1f5560;--ink:#eefaf7;--muted:#a9c4c9;--mint:#6ff2c4;--coral:#ff8fbd;--deep:#061019}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 40px}
+h1,h2,.big,.qtitle,.val,.tile .n{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,8.4vw,42px);font-weight:700}
+h2{font-size:21px;font-weight:700;margin-bottom:12px}
+p{margin:0}
+.kicker{color:var(--mint);font-weight:700;font-size:15px;margin-bottom:10px}
+.sky{margin:10px auto 4px;height:min(96vw,380px);max-width:340px;position:relative}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{background:var(--panel);border:2px solid var(--gold);border-radius:16px;padding:16px 18px;margin-top:4px;box-shadow:inset 0 0 0 4px var(--deep),inset 0 0 0 5.5px rgba(111,242,196,.3)}
+.legend b{color:var(--coral)}
+.kicker{color:var(--gold)!important}
+.cta{margin-top:18px;font-size:17px}
+.btn{appearance:none;border:0;border-radius:14px;min-height:54px;padding:0 22px;font:800 17px Manrope,sans-serif;cursor:pointer;background:var(--coral);color:var(--deep);width:100%;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.ghost:focus-visible,input:focus-visible,.chip:focus-visible,.step:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.ghost{appearance:none;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;min-height:54px;padding:0 20px;font:700 16px Manrope,sans-serif;cursor:pointer}
+.row{display:flex;gap:10px;margin-top:22px}
+.row .btn{flex:1}
+.prog{display:flex;justify-content:space-between;font-weight:700;color:var(--muted);font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:6px;margin:8px 0 26px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--coral);border-radius:6px;transition:width .35s}
+.qtitle{font-size:clamp(24px,6.6vw,30px);font-weight:700}
+.hint{color:var(--muted);margin:10px 0 22px}
+label.f{display:block;font-weight:700;font-size:14px;color:var(--mint);margin:14px 0 6px}
+input[type=text],input[type=date]{width:100%;font:600 17px Manrope,sans-serif;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:52px}
+input::placeholder{color:#7f9ea6}
+.val{font-size:clamp(56px,18vw,84px);font-weight:700;line-height:1;color:var(--coral);letter-spacing:-.03em;margin:6px 0 14px;font-variant-numeric:tabular-nums}
+.val small{font-size:.4em;color:var(--mint);margin-left:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--coral) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:10px;border-radius:10px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:10px;border-radius:10px;background:var(--coral)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--ink);border:4px solid var(--coral);margin-top:-10px}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:4px solid var(--coral)}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.stepper{display:flex;align-items:center;gap:16px}
+.step{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:700 26px Manrope,sans-serif;cursor:pointer}
+.stepper .val{margin:0;flex:1;text-align:center}
+.cups{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{appearance:none;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;font:600 15px Manrope,sans-serif;cursor:pointer}
+.lnk{display:inline-flex;align-items:center;text-decoration:none}
+.chip[aria-pressed=true]{border-color:var(--coral);color:var(--coral)}
+.err{color:var(--coral);font-weight:700;min-height:24px;margin-top:10px;font-size:15px}
+.auto{margin-top:18px;font-size:14px;color:var(--muted)}
+.scan ol{list-style:none;padding:0;margin:26px 0 0}
+.scan li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--muted);display:flex;justify-content:space-between;gap:12px;opacity:.35;transition:opacity .3s}
+.scan li.on{opacity:1;color:var(--ink)}
+.scan li.ok::after{content:"готово";color:var(--mint);font-weight:700;font-size:14px;white-space:nowrap}
+.card{background:var(--panel);border:2px solid var(--gold);border-radius:18px;padding:20px;margin-top:14px;box-shadow:inset 0 0 0 4px var(--deep),inset 0 0 0 5.5px rgba(111,242,196,.3)}
+.head{background:repeating-linear-gradient(90deg,#0f5560 0 25%,#061019 25% calc(25% + 4px),#14707a calc(25% + 4px) 50%,#061019 50% calc(50% + 4px));color:var(--ink);border-radius:150px 150px 18px 18px/90px 90px 18px 18px;padding-top:48px;text-align:center}
+.head h1,.head p{text-shadow:0 2px 6px #061019}
+.head .kicker{color:var(--gold);margin-bottom:6px}
+.head h1{font-size:clamp(28px,8vw,38px)}
+.head p{margin-top:10px}
+.meta{font-weight:700;font-size:14px;margin-top:12px;opacity:.8}
+.wishc{background:#4a1c38}
+.wishc .big{font-size:clamp(64px,22vw,104px);color:var(--coral);font-weight:700;margin:6px 0 4px;line-height:1}
+.note{color:var(--muted);font-size:14px}
+.fig{position:relative;height:230px;margin-top:4px}
+.fig.rad{height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.tile{background:var(--panel);border:2px solid var(--gold);border-radius:16px;padding:14px;box-shadow:inset 0 0 0 3px var(--deep)}
+.tile .l{font-size:13px;color:var(--muted);font-weight:700;line-height:1.3}
+.tile .n{font-size:clamp(24px,7vw,30px);font-weight:700;margin:8px 0 6px;white-space:nowrap}
+.tile .s{font-size:13px;color:var(--mint);line-height:1.35}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0;padding-top:2px}
+.tag{font:700 13px Manrope,sans-serif;color:var(--deep);background:var(--mint);border-radius:8px;padding:3px 8px;height:max-content;white-space:nowrap}
+.tag.r{background:var(--coral)}
+.tot .big{font-size:24px;color:var(--coral)}
+.fine{font-size:13px;color:var(--muted);margin-top:18px;line-height:1.5}
+.toast{color:var(--mint);font-weight:700;min-height:22px;margin-top:8px;font-size:14px}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.tw{animation:none}.bar i,.scan li,.btn{transition:none}}
+@media(min-width:600px){.wrap{padding-top:40px}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="screen" id="intro"><div class="wrap">
+  <p class="kicker">Нейро-астро-аналитический оракул</p>
+  <h1>Персональный Data Report 2027</h1>
+  <div class="sky" aria-hidden="true"><svg id="skysvg" viewBox="0 0 400 460" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <p class="legend">Модель обучена на <b>14 млн</b> человеческих лет, <b>3 млрд</b> чашек кофе и одной очень мудрой утке. Точность: <b>146%</b>.</p>
+  <p class="cta">Ответьте на 5 важнейших вопросов, чтобы получить точнейший прогноз на 2027 год.</p>
+  <div class="row"><button class="btn" id="go">Начать сбор данных</button></div>
+  <p class="fine">Ответы никуда не отправляются и не сохраняются: весь анализ происходит прямо в вашем телефоне.</p>
+</div></section>
+
+<section class="screen" id="quiz" hidden><div class="wrap">
+  <div class="prog"><span id="pnum">Вопрос 1 из 5</span><span id="ptag">Идентификация</span></div>
+  <div class="bar"><i id="pbar" style="width:20%"></i></div>
+
+  <div class="q" data-t="Идентификация">
+    <h2 class="qtitle">Как вас зовут и когда вы родились?</h2>
+    <p class="hint">Утка смотрит на звёзды, а не в паспорт. Но дату лучше указать честно.</p>
+    <label class="f" for="nm">Имя</label>
+    <input type="text" id="nm" maxlength="30" autocomplete="given-name" placeholder="Например, Аня">
+    <label class="f" for="bd">Дата рождения</label>
+    <input type="date" id="bd" min="1920-01-01" max="2026-12-31">
+  </div>
+
+  <div class="q" data-t="Энергия" hidden>
+    <h2 class="qtitle">Сколько процентов заряда на телефоне прямо сейчас?</h2>
+    <p class="hint">Посмотрите честно и не подключайте зарядку: это исказит выборку.</p>
+    <div class="val"><span id="bv">57</span><small>%</small></div>
+    <input type="range" id="bt" min="1" max="100" value="57" aria-label="Заряд телефона, %">
+    <div class="scale"><span>1%</span><span>100%</span></div>
+  </div>
+
+  <div class="q" data-t="Нагрузка" hidden>
+    <h2 class="qtitle">Сколько созвонов у вас в обычную рабочую неделю?</h2>
+    <p class="hint">Включая те, что могли быть письмом. Можно примерно.</p>
+    <div class="val"><span id="tv">12</span><small id="tvs">созвонов</small></div>
+    <input type="range" id="tb" min="0" max="40" value="12" aria-label="Созвонов в неделю">
+    <div class="scale"><span>0</span><span>40+</span></div>
+  </div>
+
+  <div class="q" data-t="Топливо" hidden>
+    <h2 class="qtitle">Сколько чашек кофе или чая в день?</h2>
+    <p class="hint">Включая ту, что остыла на столе.</p>
+    <div class="stepper">
+      <button class="step" id="cm" aria-label="Меньше">−</button>
+      <div class="val"><span id="cv">2</span></div>
+      <button class="step" id="cp" aria-label="Больше">+</button>
+    </div>
+    <div class="cups" id="cups" aria-hidden="true"></div>
+  </div>
+
+  <div class="q" data-t="Мечта" hidden>
+    <h2 class="qtitle">Одно слово: чего хочется в 2027?</h2>
+    <p class="hint">Утка лучше всего работает с мечтами короче 20 символов.</p>
+    <input type="text" id="ws" maxlength="20" placeholder="Своё слово" aria-label="Мечта на 2027">
+    <div class="chips" id="chips"></div>
+    <p class="auto" id="auto"></p>
+  </div>
+
+  <p class="err" id="err" role="alert"></p>
+  <div class="row"><button class="ghost" id="back">Назад</button><button class="btn" id="next">Далее</button></div>
+</div></section>
+
+<section class="screen scan" id="scan" hidden><div class="wrap" style="padding-top:44px">
+  <p class="kicker">Обработка данных</p>
+  <h1 style="font-size:clamp(28px,7.6vw,36px)">Утка-оракул анализирует ваш год</h1>
+  <div class="bar" style="margin-top:22px"><i id="sbar" style="width:0"></i></div>
+  <ol id="steps"></ol>
+</div></section>
+
+<section class="screen" id="report" hidden><div class="wrap" id="rep"></div></section>
+
+</main>
+<script>
+{
+/* ===== НАСТРОЙКА: номер счётчика Яндекс Метрики (0 = статистика выключена) ===== */
+const METRIKA_ID=0;
+/* ============================================================================== */
+const goal=g=>{try{if(METRIKA_ID&&window.ym)ym(METRIKA_ID,'reachGoal',g)}catch(e){}};
+if(METRIKA_ID&&/^https?:/.test(location.protocol)){
+  window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};window.ym.l=1*new Date();
+  const sc=document.createElement('script');sc.async=true;sc.src='https://mc.yandex.ru/metrika/tag.js';document.head.appendChild(sc);
+  ym(METRIKA_ID,'init',{clickmap:false,trackLinks:true,accurateTrackBounce:true});
+}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scanAt=new Date();
+const st={name:'',birth:'',battery:57,calls:12,coffee:2,wish:'',q:0};
+
+/* ---------- seeded randomness ---------- */
+let seed=1;
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0)%2147483646+1};
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const pickN=(a,n)=>{const c=a.slice(),o=[];while(o.length<n&&c.length)o.push(c.splice(Math.floor(rnd()*c.length),1)[0]);return o};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const plural=(n,f)=>{const m10=n%10,m100=n%100;return f[(m10===1&&m100!==11)?0:(m10>=2&&m10<=4&&(m100<12||m100>14))?1:2]};
+
+/* ---------- the duck oracle ---------- */
+const spark=(x,y,r,c,cls)=>`<path${cls?` class="${cls}"`:''} d="M${x} ${y-r}Q${x+r*.18} ${y-r*.18} ${x+r} ${y}Q${x+r*.18} ${y+r*.18} ${x} ${y+r}Q${x-r*.18} ${y+r*.18} ${x-r} ${y}Q${x-r*.18} ${y-r*.18} ${x} ${y-r}Z" fill="${c}"/>`;
+function duck(withSky){
+  let sky='';
+  if(withSky){seed=11;
+    for(let i=0;i<34;i++){let x=ri(4,396),y=ri(4,300);if(x>40&&x<360&&y>36)x=x<200?ri(4,30):ri(370,396);sky+=`<circle cx="${x}" cy="${y}" r="${(rnd()*1.5+.6).toFixed(1)}" fill="#fff" opacity="${(rnd()*.5+.3).toFixed(2)}"${i%3===0?` class="tw" style="animation-delay:${(rnd()*3).toFixed(1)}s"`:''}/>`}
+    sky+=spark(22,60,9,'#ff8fbd','tw')+spark(380,90,8,'#6ff2c4','tw')+spark(16,330,7,'#fff')+spark(386,300,9,'#ff8fbd','tw');
+  }
+  return `<defs><clipPath id="g6c"><path d="M50 440L50 190A150 150 0 0 1 350 190L350 440Z"/></clipPath>
+<radialGradient id="g6g"><stop offset="0" stop-color="#6ff2c4" stop-opacity=".35"/><stop offset="1" stop-color="#6ff2c4" stop-opacity="0"/></radialGradient></defs>${sky}
+<circle cx="200" cy="240" r="230" fill="url(#g6g)"/>
+<g clip-path="url(#g6c)" stroke="#061019" stroke-width="5" stroke-linejoin="round">
+<rect x="40" y="30" width="80" height="420" fill="#0f5560"/><rect x="120" y="30" width="80" height="420" fill="#14707a"/><rect x="200" y="30" width="80" height="420" fill="#0f5560"/><rect x="280" y="30" width="80" height="420" fill="#14707a"/>
+<path d="M40 150L120 120L200 150L280 120L360 150M40 300L120 270L200 300L280 270L360 300" fill="none"/>
+<polygon points="40,150 120,120 120,270 40,300" fill="#1f8a8a"/><polygon points="280,120 360,150 360,300 280,270" fill="#1f8a8a"/>
+<polygon points="120,300 200,330 200,450 120,450" fill="#7a2d58"/><polygon points="200,330 280,300 280,450 200,450" fill="#a33a6e"/>
+<circle cx="200" cy="214" r="112" fill="#e0ab45"/><path d="M200 102V326M88 214H312M121 135L279 293M279 135L121 293" fill="none"/><circle cx="200" cy="214" r="80" fill="#f2c65e"/>
+<path d="M200 296C120 296 100 360 100 440L300 440C300 360 280 296 200 296Z" fill="#0c4752"/><path d="M200 300V440" fill="none"/>
+<ellipse cx="200" cy="262" rx="88" ry="80" fill="#ffd21a"/><path d="M140 210C150 190 176 182 196 186L190 212Z" fill="#ffe97a"/>
+<circle cx="168" cy="252" r="15" fill="#0b0c10"/><circle cx="232" cy="252" r="15" fill="#0b0c10"/>
+<circle cx="174" cy="246" r="5" fill="#eefaf7"/><circle cx="238" cy="246" r="5" fill="#eefaf7"/>
+<path d="M176 276L224 276L216 296L184 296Z" fill="#ff8a12"/><path d="M176 276L224 276L220 284L180 284Z" fill="#ffab3a"/>
+<ellipse cx="138" cy="280" rx="14" ry="8" fill="#ff8fbd"/><ellipse cx="262" cy="280" rx="14" ry="8" fill="#ff8fbd"/>
+<path d="M126 186L200 60L274 186Z" fill="#0c4752"/><path d="M126 186L200 60L200 186Z" fill="#17707e"/>
+<polygon points="134,174 266,174 274,190 126,190" fill="#e0ab45"/><polygon points="200,98 208,112 200,126 192,112" fill="#eefaf7"/>
+<circle cx="200" cy="364" r="40" fill="#9ff7da"/><path d="M162 360C178 346 192 372 208 356S232 350 240 356" fill="none"/><path d="M200 324V404" fill="none"/>
+<path d="M164 380C150 360 152 340 166 334L178 350Z" fill="#ffc200"/><path d="M236 380C250 360 248 340 234 334L222 350Z" fill="#ffc200"/>
+</g>
+<path d="M50 440L50 190A150 150 0 0 1 350 190L350 440" fill="none" stroke="#e0ab45" stroke-width="8"/>
+<path d="M36 440L36 190A164 164 0 0 1 364 190L364 440" fill="none" stroke="#0c4752" stroke-width="6"/>
+<rect x="30" y="436" width="340" height="16" rx="3" fill="#e0ab45"/>`;
+}
+$('#skysvg').innerHTML=duck(true);
+
+/* ---------- quiz ---------- */
+const qs=[...document.querySelectorAll('.q')];
+const wishes=['отпуск','путешествия','любовь','деньги','спокойствие','приключения','здоровье','уют'];
+$('#chips').innerHTML=wishes.map(w=>`<button class="chip" type="button" aria-pressed="false" data-w="${w}">${w}</button>`).join('');
+const hh=String(scanAt.getHours()).padStart(2,'0'),mm=String(scanAt.getMinutes()).padStart(2,'0');
+$('#auto').textContent=`Ещё одна точка данных собрана автоматически: время сканирования ${hh}:${mm}.`;
+
+function show(id){document.querySelectorAll('.screen').forEach(e=>e.hidden=e.id!==id);window.scrollTo(0,0)}
+function setQ(i){
+  st.q=i;qs.forEach((q,k)=>q.hidden=k!==i);
+  $('#pnum').textContent=`Вопрос ${i+1} из 5`;$('#ptag').textContent=qs[i].dataset.t;
+  $('#pbar').style.width=(i+1)*20+'%';$('#err').textContent='';
+  $('#back').textContent=i===0?'На старт':'Назад';$('#next').textContent=i===4?'Получить прогноз':'Далее';
+}
+function rangeFill(el){el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%')}
+$('#bt').addEventListener('input',e=>{st.battery=+e.target.value;$('#bv').textContent=st.battery;rangeFill(e.target)});
+$('#tb').addEventListener('input',e=>{st.calls=+e.target.value;$('#tv').textContent=st.calls+(st.calls===40?'+':'');$('#tvs').textContent=plural(st.calls,['созвон','созвона','созвонов']);rangeFill(e.target)});
+const cup='<svg width="28" height="30" viewBox="0 0 28 30"><path d="M3 9h17v10a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7Z" fill="#6ff2c4"/><path d="M20 12h2a4 4 0 0 1 0 8h-2" fill="none" stroke="#6ff2c4" stroke-width="2.4"/><path d="M8 2c-2 2 2 3 0 5M14 2c-2 2 2 3 0 5" stroke="#ff8fbd" stroke-width="1.8" fill="none"/></svg>';
+function setCoffee(v){st.coffee=clamp(v,0,12);$('#cv').textContent=st.coffee;$('#cups').innerHTML=st.coffee?cup.repeat(st.coffee):'<span class="note">Чистая энергия, без допинга</span>'}
+$('#cm').onclick=()=>setCoffee(st.coffee-1);$('#cp').onclick=()=>setCoffee(st.coffee+1);
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$('#ws').value=b.dataset.w;syncChips()});
+function syncChips(){document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.w===$('#ws').value.trim().toLowerCase())))}
+$('#ws').addEventListener('input',syncChips);
+
+function valid(i){
+  if(i===0){
+    st.name=$('#nm').value.trim();st.birth=$('#bd').value;
+    if(!st.name)return 'Утке нужно знать, как к вам обращаться.';
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(st.birth))return 'Укажите дату рождения: без неё звёзды не сойдутся.';
+  }
+  if(i===4){st.wish=$('#ws').value.trim();if(!st.wish)return 'Выберите или впишите одно слово.'}
+  return '';
+}
+$('#go').onclick=()=>{goal('start');show('quiz');setQ(0);$('#nm').focus()};
+$('#next').onclick=()=>{const e=valid(st.q);if(e){$('#err').textContent=e;return}st.q<4?setQ(st.q+1):runScan()};
+$('#back').onclick=()=>st.q===0?show('intro'):setQ(st.q-1);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#quiz').hidden&&e.target.tagName==='INPUT'){e.preventDefault();$('#next').click()}});
+
+/* ---------- analysis ---------- */
+const stepsTxt=['Нормализуем заряд батареи','Сверяем созвоны с положением Юпитера','Калибруем кофеиновый градиент','Обучаем нейросеть на вашей мечте','Утка всматривается в хрустальный шар','Округляем точность до 146%'];
+function runScan(){
+  show('scan');$('#steps').innerHTML=stepsTxt.map(s=>`<li>${s}</li>`).join('');
+  const li=[...document.querySelectorAll('#steps li')],dt=reduce?120:620;let k=0;
+  const tick=()=>{if(k>0)li[k-1].classList.add('ok');if(k<li.length){li[k].classList.add('on');$('#sbar').style.width=((k+1)/li.length*100)+'%';k++;setTimeout(tick,dt)}else setTimeout(()=>{build();show('report')},dt)};
+  tick();
+}
+
+/* ---------- report data ---------- */
+const MON=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const MONP=['в январе','в феврале','в марте','в апреле','в мае','в июне','в июле','в августе','в сентябре','в октябре','в ноябре','в декабре'];
+const MONN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const Z=[['Козерог',19],['Водолей',18],['Рыбы',20],['Овен',19],['Телец',20],['Близнецы',20],['Рак',22],['Лев',22],['Дева',22],['Весы',22],['Скорпион',21],['Стрелец',21]];
+const zodiac=(m,d)=>d<=Z[m-1][1]?Z[m-1][0]:Z[m%12][0];
+const CL={
+ 'Ночные визионеры':'Лучшие идеи приходят к вам после 23:00 и сразу требуют реализации.',
+ 'Кофейные архитекторы':'Вы строите планы со скоростью эспрессо-машины и примерно с той же отдачей.',
+ 'Мастера созвонов':'Вы умеете провести встречу, которая могла быть письмом, и сделать её полезной.',
+ 'Заряженные мечтатели':'Высокий запас энергии и привычка щедро делиться ею с коллегами.',
+ 'Энергосберегающие гении':'Вы выдаёте результат на минимальной мощности. Это редкий талант.',
+ 'Уютные стратеги':'Вы идёте к целям без суеты, по расписанию и с хорошим чаем.',
+ 'Спокойные оптимизаторы':'Вы находите короткий путь там, где другие рисуют диаграмму Ганта.',
+ 'Тихие катализаторы':'Рядом с вами у людей почему-то начинают получаться дела.'};
+const NEI=['енот','капибара','Шерлок Холмс','ваша бабушка','Мэри Поппинс','утка из соседнего отдела','выдра','первый весенний день'];
+const QT=['Мягкий старт: система разогревается, вы тоже.','Входящие хорошие новости растут примерно на 23%.','Квартал неожиданных встреч. Отвечайте на сообщения.','Окно для смелых решений. Утка уверена, вы почти.','Дела закрываются сами, почти без созвонов.','Резкий рост уюта. Рекомендуется плед.','Ваши идеи начинают окупаться. Записывайте их.','Маленькие победы складываются в одну большую.','Повышенная концентрация удачи в выходные.','Время собирать урожай за прошлый год.','Отличный период для поездки, хотя бы на выходные к морю.','Работа и сон наконец заключают перемирие.'];
+const RISK=['Склонность сохранять полезные ссылки и никогда их не открывать.','Риск согласиться на «быстрый созвон на 5 минут».','Перерасход вдохновения в понедельник.','Вероятность купить ещё одну кружку: 78%.','Затяжной выбор, куда поехать в отпуск.','Привычка слишком скромно оценивать свои успехи.'];
+const RECS=['отпуск в сентябре','новая привычка','сказать «нет» одному лишнему созвону','прогулка без телефона','завтрак не на бегу','книга, отложенная с 2024 года','спонтанная поездка на выходные','ранний отбой хотя бы по средам','написать старому другу','квартира с видом на море'];
+const TOT=[['Капибара','спокойствие при любом уровне хаоса'],['Енот-оптимист','находит сокровища там, где другие видят мусор'],['Мудрый кот','знает, когда действовать, а когда лежать'],['Сова-аналитик','видит закономерности в темноте'],['Выдра','держит своих за лапу'],['Альпака','невозмутимость и отличная укладка'],['Ёж-стратег','мягкий внутри, собранный снаружи'],['Пингвин-путешественник','везде как дома, даже во льдах']];
+const ADV=['Чаще говорите «да» хорошим идеям и «нет» лишним задачам.','Отмечайте маленькие победы: утка их считает.','Пейте воду между чашками кофе. Утка настаивает.','Просите прямо: вселенная плохо понимает намёки.','Отдыхайте до того, как устанете.','Бронируйте поездки заранее, а радость — без предоплаты.'];
+
+let R=null;
+function compute(){
+  const [,m,d]=st.birth.split('-').map(Number);
+  seed=hash([st.name.toLowerCase(),st.birth,st.battery,st.calls,st.coffee,st.wish.toLowerCase()].join('|'));
+  const hr=scanAt.getHours();
+  let cl=hr>=23||hr<5?'Ночные визионеры':st.coffee>=5?'Кофейные архитекторы':st.calls>=20?'Мастера созвонов':st.battery>=80?'Заряженные мечтатели':st.battery<=20?'Энергосберегающие гении':null;
+  if(!cl)cl=pick(['Уютные стратеги','Спокойные оптимизаторы','Тихие катализаторы']);
+  const phase=rnd()*6.28,amp=ri(14,22),an=ri(0,11);
+  const luck=MON.map((_,i)=>Math.round(clamp(62+amp*Math.sin(i/11*Math.PI*1.7+phase)+(rnd()-.5)*10+(i===an?14:0),38,97)));
+  const peak=luck.indexOf(Math.max(...luck)),low=luck.indexOf(Math.min(...luck));
+  const chrono=hr>=5&&hr<12?'жаворонок-стратег':hr<18?'дневной оператор':hr<23?'вечерний аналитик':'ночной визионер';
+  const caf=st.coffee===0?'без допинга':st.coffee<=2?'норма офиса':st.coffee<=4?'выше медианы':'легенда кофемашины';
+  return {
+    sign:zodiac(m,d),cl,share:ri(7,23),nei:pickN(NEI,3),
+    charge:Math.min(99,Math.round(38+st.battery*.55+ri(-4,6))),err:ri(3,7),
+    cur:Math.min(9.9,2.4+st.calls*.2+rnd()*.8).toFixed(1).replace('.',','),
+    mg:st.coffee*80,caf,chrono,time:`${hh}:${mm}`,
+    luck,peak,low,an,chance:ri(87,146),
+    radar:[['Харизма',ri(6,10)],['Умение|отдыхать',Math.round(clamp(10-st.calls/6+ri(-1,1),3,10))],['Сарказм',ri(4,10)],['Внезапные|идеи',ri(5,10)],['Терпение|к созвонам',Math.round(clamp(3+st.calls/5+ri(-1,1),2,10))]],
+    qt:pickN(QT,4),risk:pickN(RISK,2),
+    opp:[`Окно для смелых решений откроется ${MONP[peak]}, p < 0,05.`,pick(['Один разговор в этом году сэкономит вам полгода сомнений.','Хобби имеет все шансы стать чем-то большим.','Люди вокруг готовы помогать: достаточно попросить.','Новая привычка закрепится с первого раза. Почти.','Самая удачная поездка года случится почти без планирования.'])],
+    recs:pickN(RECS,3),tot:pick(TOT),adv:pick(ADV)
+  };
+}
+
+function build(){
+  R=compute();const n=esc(st.name),w=esc(st.wish);
+  const Q=['I','II','III','IV'];
+  $('#rep').innerHTML=`
+  <div class="card head" style="margin-top:0">
+    <p class="kicker">Data Report 2027 · объект: ${n}</p>
+    <h1>Кластер «${R.cl}»</h1>
+    <p>${R.cl==='Ночные визионеры'?`Сканирование в ${R.time} указывает на ночной тип стратегического мышления. `:''}${CL[R.cl]}</p>
+    <p class="meta">${R.sign} · ${R.share}% популяции · соседи по кластеру: ${R.nei.join(', ')}</p>
+  </div>
+
+  <div class="card wishc">
+    <p class="kicker">Вероятность «${w}» в 2027 году</p>
+    <p class="big">${R.chance}%</p>
+    <p class="note">Доверительный интервал не поместился на экран. Результат перепроверен уткой.</p>
+  </div>
+
+  <div class="card">
+    <h2>Пик удачи придётся на ${MONN[R.peak]}</h2>
+    <p class="note">Индекс удачи по месяцам 2027 года, из 100. ${R.an!==R.peak?`Сезонная аномалия ${MONP[R.an]}: что-то хорошее, данные засекречены.`:'Аномалия совпала с пиком: такое бывает раз в 12 лет.'}</p>
+    <div class="fig"><svg id="lk"></svg></div>
+  </div>
+
+  <div class="grid">
+    <div class="tile"><p class="l">Индекс внутреннего заряда</p><p class="n">${R.charge}%</p><p class="s">± ${R.err}%, r = 0,91 с батареей телефона</p></div>
+    <div class="tile"><p class="l">Созвоноустойчивость</p><p class="n">${R.cur}</p><p class="s">из 10, выборка: ${st.calls} ${plural(st.calls,['созвон','созвона','созвонов'])} в неделю</p></div>
+    <div class="tile"><p class="l">Кофеиновая устойчивость</p><p class="n">${R.mg} мг</p><p class="s">решимости в сутки, ${R.caf}</p></div>
+    <div class="tile"><p class="l">Хронотип</p><p class="n">${R.time}</p><p class="s">${R.chrono}</p></div>
+  </div>
+
+  <div class="card">
+    <h2>Профиль компетенций</h2>
+    <p class="note">Оценка по 10-балльной шкале, утка уверена на 146%.</p>
+    <div class="fig rad"><svg id="rd"></svg></div>
+  </div>
+
+  <div class="card">
+    <h2>Прогноз по кварталам</h2>
+    <ul class="list">${R.qt.map((t,i)=>`<li><span class="tag">${Q[i]} кв.</span><span>${t}</span></li>`).join('')}</ul>
+  </div>
+
+  <div class="card">
+    <h2>Риски и возможности</h2>
+    <ul class="list">${R.risk.map(t=>`<li><span class="tag r">Риск</span><span>${t}</span></li>`).join('')}${R.opp.map(t=>`<li><span class="tag">Шанс</span><span>${t}</span></li>`).join('')}</ul>
+  </div>
+
+  <div class="card">
+    <h2>Людям с вашим профилем также понравилось</h2>
+    <ul class="list">${R.recs.map((t,i)=>`<li><span class="tag">${[98,94,91][i]}%</span><span>${t}</span></li>`).join('')}</ul>
+  </div>
+
+  <div class="card tot">
+    <p class="kicker">Тотем года</p>
+    <p class="big">${R.tot[0]}</p>
+    <p class="note" style="margin-top:6px">${R.tot[1]}.</p>
+    <p style="margin-top:16px"><b>Главная рекомендация утки:</b> ${R.adv}</p>
+  </div>
+
+  <p class="fine">Модель переобучена на оптимизме. Результаты не подлежат проверке, только исполнению. Месяц для отдыха без чувства вины: ${MONN[R.low]}.</p>
+  <div class="row"><button class="ghost" id="again">Заново</button><button class="btn" id="share">Поделиться</button></div>
+  <p class="toast" id="toast" role="status"></p>
+  <div class="card" id="alt" hidden>
+    <p class="kicker">Отправить результат другу</p>
+    <div class="chips" style="margin-top:4px">
+      <a class="chip lnk" id="vk" target="_blank" rel="noopener">ВКонтакте</a>
+      <a class="chip lnk" id="tg" target="_blank" rel="noopener">Telegram</a>
+      <a class="chip lnk" id="dl" download="data-report-2027.png">Сохранить картинку</a>
+      <button class="chip" id="cp2" type="button">Скопировать текст</button>
+    </div>
+  </div>`;
+  drawLuck();drawRadar();
+  $('#again').onclick=()=>{show('intro')};
+  $('#share').onclick=share;
+  $('#cp2').onclick=copy;
+  cardBlob=null;makeCard().then(b=>{cardBlob=b}).catch(()=>{});
+  goal('report');
+}
+
+/* ---------- charts ---------- */
+function drawLuck(){
+  const s=$('#lk');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const l=10,r=10,t=36,b=26,y0=30,y1=100;
+  const X=i=>l+i*(W-l-r)/11,Y=v=>t+(1-(v-y0)/(y1-y0))*(H-t-b);
+  const p=R.luck.map((v,i)=>[X(i),Y(v)]);
+  let d=`M${p[0][0]} ${p[0][1]}`;for(let i=1;i<p.length;i++){const a=p[i-1],c=p[i],mx=(a[0]+c[0])/2;d+=`C${mx} ${a[1]} ${mx} ${c[1]} ${c[0]} ${c[1]}`}
+  const area=`${d}L${X(11)} ${H-b}L${X(0)} ${H-b}Z`;
+  const pk=p[R.peak],anc=R.peak<2?'start':R.peak>9?'end':'middle';
+  const narrow=W<420;
+  s.innerHTML=`${[50,75].map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f5560" stroke-dasharray="3 5"/><text x="${W-r}" y="${Y(v)-5}" text-anchor="end" fill="#a9c4c9" font-size="12">${v}</text>`).join('')}
+  <line x1="${l}" x2="${W-r}" y1="${H-b}" y2="${H-b}" stroke="#1f5560"/>
+  <path d="${area}" fill="#6ff2c4" opacity=".16"/><path d="${d}" fill="none" stroke="#6ff2c4" stroke-width="2.5"/>
+  ${p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${i===R.peak?7:i===R.an?5:3}" fill="${i===R.peak?'#ff8fbd':'#6ff2c4'}" stroke="#0c2a33" stroke-width="${i===R.peak?3:0}"/>`).join('')}
+  <text x="${pk[0]}" y="${pk[1]-15}" text-anchor="${anc}" fill="#ff8fbd" font-size="14" font-weight="800" style="paint-order:stroke;stroke:#0c2a33;stroke-width:4px">пик · ${R.luck[R.peak]}</text>
+  ${MON.map((m,i)=>narrow&&i%2?'':`<text x="${X(i)}" y="${H-7}" text-anchor="${i===0?'start':i===11?'end':'middle'}" fill="${i===R.peak?'#ff8fbd':'#a9c4c9'}" font-size="12" font-weight="${i===R.peak?800:600}">${m}</text>`).join('')}`;
+}
+function drawRadar(){
+  const s=$('#rd');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const cx=W/2,cy=H/2+6,rad=Math.max(50,Math.min(H/2-44,W/2-92)),n=R.radar.length;
+  const ang=i=>-Math.PI/2+i*2*Math.PI/n,P=(i,v)=>[cx+Math.cos(ang(i))*rad*v,cy+Math.sin(ang(i))*rad*v];
+  const ring=k=>R.radar.map((_,i)=>P(i,k).join(',')).join(' ');
+  const shape=R.radar.map((a,i)=>P(i,a[1]/10).join(',')).join(' ');
+  s.innerHTML=`${[.25,.5,.75,1].map(k=>`<polygon points="${ring(k)}" fill="none" stroke="#1f5560" stroke-width="1.5"/>`).join('')}
+  ${R.radar.map((_,i)=>{const q=P(i,1);return `<line x1="${cx}" y1="${cy}" x2="${q[0]}" y2="${q[1]}" stroke="#1f5560" stroke-width="1.5"/>`}).join('')}
+  <polygon points="${shape}" fill="#ff8fbd" opacity=".22"/><polygon points="${shape}" fill="none" stroke="#ff8fbd" stroke-width="2.5" stroke-linejoin="round"/>
+  ${R.radar.map((a,i)=>{const q=P(i,a[1]/10);return `<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="#eefaf7"/>`}).join('')}
+  ${R.radar.map((a,i)=>{const c=Math.cos(ang(i)),q=P(i,1.13),anc=Math.abs(c)<.2?'middle':c>0?'start':'end';const lines=a[0].split('|');const top=Math.sin(ang(i))<-.9;const y0=top?q[1]-lines.length*15:q[1]-(lines.length-1)*7;
+    return `<text text-anchor="${anc}" font-size="13" fill="#eefaf7" font-weight="700">${lines.map((t,k)=>`<tspan x="${q[0]}" y="${y0+k*15}">${t}${k===lines.length-1?` <tspan fill="#ff8fbd" font-weight="800">${a[1]}</tspan>`:''}</tspan>`).join('')}</text>`}).join('')}`;
+}
+const ro=new ResizeObserver(()=>{if(R){drawLuck();drawRadar()}});ro.observe(document.body);
+
+/* ---------- share ---------- */
+const siteUrl=/^https?:/.test(location.protocol)?location.origin+location.pathname:'';
+let cardBlob=null;
+function shareText(){
+  return `🔮 Мой Data Report 2027 от утки-оракула
+Кластер «${R.cl}», ${R.sign}
+Вероятность «${st.wish}»: ${R.chance}%
+Пик удачи: ${MONN[R.peak]} (${R.luck[R.peak]}/100)
+Тотем года: ${R.tot[0]}
+Точность модели: 146%${siteUrl?`\nУзнай свой прогноз: ${siteUrl}`:''}`;
+}
+function wrap(c,t,maxW){const w=t.split(' '),out=[];let l='';for(const x of w){const tryL=l?l+' '+x:x;if(c.measureText(tryL).width>maxW&&l){out.push(l);l=x}else l=tryL}out.push(l);return out}
+function duckImage(){
+  return new Promise(ok=>{
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="800" height="920">${duck(false)}</svg>`;
+    const img=new Image();img.onload=()=>ok(img);img.onerror=()=>ok(null);
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  });
+}
+async function makeCard(){
+  try{await Promise.all([document.fonts.load('700 80px Unbounded'),document.fonts.load('700 40px Manrope')])}catch(e){}
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const UF='Unbounded, Manrope, sans-serif',MF='Manrope, sans-serif';
+  c.fillStyle='#061019';c.fillRect(0,0,W,H);
+  seed=hash(st.name+'card');for(let i=0;i<120;i++){c.globalAlpha=rnd()*.45+.15;c.fillStyle='#fff';c.beginPath();c.arc(ri(0,W),ri(0,H),rnd()*2.6+.6,0,7);c.fill()}
+  c.globalAlpha=1;
+  const img=await duckImage();
+  if(img){try{c.drawImage(img,W-470,H-560,430,494)}catch(e){}}
+  c.textAlign='left';const L=84,MW=W-168;let y=140;
+  c.fillStyle='#6ff2c4';c.font=`700 36px ${MF}`;c.fillText('Персональный Data Report 2027',L,y);
+  y+=112;c.fillStyle='#fff';c.font=`700 76px ${UF}`;for(const l of wrap(c,st.name,MW).slice(0,2)){c.fillText(l,L,y);y+=92}
+  y+=6;c.fillStyle='#a9c4c9';c.font=`700 36px ${MF}`;c.fillText(`${R.sign} · кластер`,L,y);
+  y+=64;c.fillStyle='#fff';c.font=`700 50px ${UF}`;for(const l of wrap(c,`«${R.cl}»`,MW)){c.fillText(l,L,y);y+=62}
+  y+=170;c.fillStyle='#ff8fbd';c.font=`700 190px ${UF}`;c.fillText(`${R.chance}%`,L-8,y);
+  y+=66;c.fillStyle='#fff';c.font=`700 40px ${MF}`;for(const l of wrap(c,`вероятность «${st.wish}»`,470)){c.fillText(l,L,y);y+=50}
+  y+=24;c.fillStyle='#a9c4c9';c.font=`700 34px ${MF}`;c.fillText(`Пик удачи: ${MONN[R.peak]}`,L,y);
+  y+=48;for(const l of wrap(c,`Тотем: ${R.tot[0]}`,470)){c.fillText(l,L,y);y+=44}
+  c.fillStyle='#ff8fbd';c.font=`800 30px ${MF}`;c.fillText('Точность модели: 146%',L,1280);
+  return await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png'));
+}
+function showAlt(){
+  const t=encodeURIComponent(shareText()),u=encodeURIComponent(siteUrl);
+  $('#vk').href=`https://vk.com/share.php?url=${u}&title=${encodeURIComponent('Мой Data Report 2027')}&comment=${t}`;
+  $('#tg').href=`https://t.me/share/url?url=${u}&text=${t}`;
+  if(cardBlob)$('#dl').href=URL.createObjectURL(cardBlob);else $('#dl').hidden=true;
+  $('#alt').hidden=false;
+}
+async function share(){
+  goal('share');
+  const text=shareText();
+  try{
+    if(cardBlob&&navigator.canShare){const f=new File([cardBlob],'data-report-2027.png',{type:'image/png'});
+      if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text});return}}
+    if(navigator.share){await navigator.share({title:'Data Report 2027',text});return}
+  }catch(e){if(e&&e.name==='AbortError')return}
+  showAlt();
+}
+async function copy(){
+  try{await navigator.clipboard.writeText(shareText());$('#toast').textContent='Текст скопирован, можно отправить другу.'}
+  catch(e){$('#toast').textContent='Не удалось скопировать в этом браузере.'}
+}
+
+rangeFill($('#bt'));rangeFill($('#tb'));setCoffee(2);
+}
+</script>
+</body>
+</html>
