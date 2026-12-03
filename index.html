@@ -14,8 +14,8 @@
    COLOUR fixed night palette: deep pine ground, mint support, coral accent
    TYPE Unbounded for titles and big figures + Manrope for text
    LAYOUT one mobile column up to 560px; title, picture, legend, button; quiz one question per screen */
-.glass{border:2px solid #e0ab45;box-shadow:inset 0 0 0 4px #061019,inset 0 0 0 5.5px rgba(111,242,196,.35)}
-:root{color-scheme:dark;--gold:#e0ab45;--bg:#061019;--panel:#0c2a33;--line:#1f5560;--ink:#eefaf7;--muted:#a9c4c9;--mint:#6ff2c4;--coral:#ff8fbd;--deep:#061019}
+.glass{border:2px solid #e0ab45;box-shadow:inset 0 0 0 4px #0a1a4a,inset 0 0 0 5.5px rgba(111,242,196,.35)}
+:root{color-scheme:dark;--gold:#e0ab45;--bg:#0a1a4a;--panel:#13307a;--line:#2f55b0;--ink:#ffffff;--muted:#cdd8ff;--mint:#ffd447;--coral:#ff5a6e;--deep:#0a1a4a}
 *{box-sizing:border-box;min-width:0}
 html,body{background:var(--bg);color:var(--ink)}
 body{margin:0;font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -31,7 +31,7 @@ p{margin:0}
 .legend b{color:var(--coral)}
 .kicker{color:var(--gold)!important}
 .cta{margin-top:18px;font-size:17px}
-.btn{appearance:none;border:0;border-radius:14px;min-height:54px;padding:0 22px;font:800 17px Manrope,sans-serif;cursor:pointer;background:var(--coral);color:var(--deep);width:100%;transition:transform .15s}
+.btn{appearance:none;border:0;border-radius:14px;min-height:54px;padding:0 22px;font:800 17px Manrope,sans-serif;cursor:pointer;background:#e63946;color:#fff;width:100%;transition:transform .15s}
 .btn:active{transform:scale(.98)}
 .btn:focus-visible,.ghost:focus-visible,input:focus-visible,.chip:focus-visible,.step:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 .ghost{appearance:none;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;min-height:54px;padding:0 20px;font:700 16px Manrope,sans-serif;cursor:pointer}
@@ -44,7 +44,7 @@ p{margin:0}
 .hint{color:var(--muted);margin:10px 0 22px}
 label.f{display:block;font-weight:700;font-size:14px;color:var(--mint);margin:14px 0 6px}
 input[type=text],input[type=date]{width:100%;font:600 17px Manrope,sans-serif;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:52px}
-input::placeholder{color:#7f9ea6}
+input::placeholder{color:#9fb2e6}
 .val{font-size:clamp(56px,18vw,84px);font-weight:700;line-height:1;color:var(--coral);letter-spacing:-.03em;margin:6px 0 14px;font-variant-numeric:tabular-nums}
 .val small{font-size:.4em;color:var(--mint);margin-left:4px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent}
@@ -69,14 +69,15 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .scan li.on{opacity:1;color:var(--ink)}
 .scan li.ok::after{content:"готово";color:var(--mint);font-weight:700;font-size:14px;white-space:nowrap}
 .card{background:var(--panel);border:2px solid var(--gold);border-radius:18px;padding:20px;margin-top:14px;box-shadow:inset 0 0 0 4px var(--deep),inset 0 0 0 5.5px rgba(111,242,196,.3)}
-.head{background:repeating-linear-gradient(90deg,#0f5560 0 25%,#061019 25% calc(25% + 4px),#14707a calc(25% + 4px) 50%,#061019 50% calc(50% + 4px));color:var(--ink);border-radius:150px 150px 18px 18px/90px 90px 18px 18px;padding-top:48px;text-align:center}
-.head h1,.head p{text-shadow:0 2px 6px #061019}
+.head{background:repeating-linear-gradient(90deg,#c0392b 0 25%,#0a1a4a 25% calc(25% + 4px),#1e8f4e calc(25% + 4px) 50%,#0a1a4a 50% calc(50% + 4px));color:var(--ink);border-radius:150px 150px 18px 18px/90px 90px 18px 18px;padding-top:48px;text-align:center}
+.head h1,.head p{text-shadow:0 2px 6px #0a1a4a}
 .head .kicker{color:var(--gold);margin-bottom:6px}
 .head h1{font-size:clamp(28px,8vw,38px)}
 .head p{margin-top:10px}
 .meta{font-weight:700;font-size:14px;margin-top:12px;opacity:.8}
-.wishc{background:#4a1c38}
-.wishc .big{font-size:clamp(64px,22vw,104px);color:var(--coral);font-weight:700;margin:6px 0 4px;line-height:1}
+.wishc{background:#c62f3a}
+.wishc .note{color:#ffe3e6}
+.wishc .big{font-size:clamp(64px,22vw,104px);color:#fff;font-weight:700;margin:6px 0 4px;line-height:1}
 .note{color:var(--muted);font-size:14px}
 .fig{position:relative;height:230px;margin-top:4px}
 .fig.rad{height:300px}
@@ -99,13 +100,19 @@ svg text{font-family:Manrope,sans-serif}
 .tw{animation:tw 3.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.tw{animation:none}.bar i,.scan li,.btn{transition:none}}
 @media(min-width:600px){.wrap{padding-top:40px}}
+.garland{height:30px;margin:-6px -16px 8px;background:radial-gradient(circle at 12px 17px,#ff5a6e 6px,transparent 7px) 0 0/96px 30px repeat-x,radial-gradient(circle at 36px 21px,#ffd447 6px,transparent 7px) 0 0/96px 30px repeat-x,radial-gradient(circle at 60px 17px,#3ddc84 6px,transparent 7px) 0 0/96px 30px repeat-x,radial-gradient(circle at 84px 21px,#5ab4ff 6px,transparent 7px) 0 0/96px 30px repeat-x,linear-gradient(#5d7ad1,#5d7ad1) 0 10px/100% 2px no-repeat}
+body::before{content:"";position:fixed;left:0;right:0;top:-120px;bottom:0;pointer-events:none;background-image:radial-gradient(circle at 20px 30px,#fff 2px,transparent 2.5px),radial-gradient(circle at 80px 90px,#fff 1.5px,transparent 2px),radial-gradient(circle at 55px 10px,#fff 1px,transparent 1.5px);background-size:120px 120px;opacity:.55;animation:snow 9s linear infinite;z-index:0}
+main{position:relative;z-index:1}
+@keyframes snow{to{transform:translateY(120px)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
 </style>
 </head>
 <body>
 <main>
 
 <section class="screen" id="intro"><div class="wrap">
-  <p class="kicker">Нейро-астро-аналитический оракул</p>
+  <div class="garland" aria-hidden="true"></div>
+  <p class="kicker">Новогодний нейро-астро-аналитический оракул</p>
   <h1>Персональный Data Report 2027</h1>
   <div class="sky" aria-hidden="true"><svg id="skysvg" viewBox="0 0 400 460" preserveAspectRatio="xMidYMid meet"></svg></div>
   <p class="legend">Модель обучена на <b>14 млн</b> человеческих лет, <b>3 млрд</b> чашек кофе и одной очень мудрой утке. Точность: <b>146%</b>.</p>
@@ -209,30 +216,30 @@ function duck(withSky){
   let sky='';
   if(withSky){seed=11;
     for(let i=0;i<34;i++){let x=ri(4,396),y=ri(4,300);if(x>40&&x<360&&y>36)x=x<200?ri(4,30):ri(370,396);sky+=`<circle cx="${x}" cy="${y}" r="${(rnd()*1.5+.6).toFixed(1)}" fill="#fff" opacity="${(rnd()*.5+.3).toFixed(2)}"${i%3===0?` class="tw" style="animation-delay:${(rnd()*3).toFixed(1)}s"`:''}/>`}
-    sky+=spark(22,60,9,'#ff8fbd','tw')+spark(380,90,8,'#6ff2c4','tw')+spark(16,330,7,'#fff')+spark(386,300,9,'#ff8fbd','tw');
+    sky+=spark(22,60,9,'#ff5a6e','tw')+spark(380,90,8,'#ffd447','tw')+spark(16,330,7,'#fff')+spark(386,300,9,'#ff5a6e','tw');
   }
   return `<defs><clipPath id="g6c"><path d="M50 440L50 190A150 150 0 0 1 350 190L350 440Z"/></clipPath>
-<radialGradient id="g6g"><stop offset="0" stop-color="#6ff2c4" stop-opacity=".35"/><stop offset="1" stop-color="#6ff2c4" stop-opacity="0"/></radialGradient></defs>${sky}
+<radialGradient id="g6g"><stop offset="0" stop-color="#ffd447" stop-opacity=".35"/><stop offset="1" stop-color="#ffd447" stop-opacity="0"/></radialGradient></defs>${sky}
 <circle cx="200" cy="240" r="230" fill="url(#g6g)"/>
-<g clip-path="url(#g6c)" stroke="#061019" stroke-width="5" stroke-linejoin="round">
-<rect x="40" y="30" width="80" height="420" fill="#0f5560"/><rect x="120" y="30" width="80" height="420" fill="#14707a"/><rect x="200" y="30" width="80" height="420" fill="#0f5560"/><rect x="280" y="30" width="80" height="420" fill="#14707a"/>
+<g clip-path="url(#g6c)" stroke="#0a1a4a" stroke-width="5" stroke-linejoin="round">
+<rect x="40" y="30" width="80" height="420" fill="#1e8f4e"/><rect x="120" y="30" width="80" height="420" fill="#26a65b"/><rect x="200" y="30" width="80" height="420" fill="#1e8f4e"/><rect x="280" y="30" width="80" height="420" fill="#26a65b"/>
 <path d="M40 150L120 120L200 150L280 120L360 150M40 300L120 270L200 300L280 270L360 300" fill="none"/>
-<polygon points="40,150 120,120 120,270 40,300" fill="#1f8a8a"/><polygon points="280,120 360,150 360,300 280,270" fill="#1f8a8a"/>
-<polygon points="120,300 200,330 200,450 120,450" fill="#7a2d58"/><polygon points="200,330 280,300 280,450 200,450" fill="#a33a6e"/>
+<polygon points="40,150 120,120 120,270 40,300" fill="#c0392b"/><polygon points="280,120 360,150 360,300 280,270" fill="#c0392b"/>
+<polygon points="120,300 200,330 200,450 120,450" fill="#c0392b"/><polygon points="200,330 280,300 280,450 200,450" fill="#e74c3c"/>
 <circle cx="200" cy="214" r="112" fill="#e0ab45"/><path d="M200 102V326M88 214H312M121 135L279 293M279 135L121 293" fill="none"/><circle cx="200" cy="214" r="80" fill="#f2c65e"/>
-<path d="M200 296C120 296 100 360 100 440L300 440C300 360 280 296 200 296Z" fill="#0c4752"/><path d="M200 300V440" fill="none"/>
+<path d="M200 296C120 296 100 360 100 440L300 440C300 360 280 296 200 296Z" fill="#1e8f4e"/><path d="M200 300V440" fill="none"/>
 <ellipse cx="200" cy="262" rx="88" ry="80" fill="#ffd21a"/><path d="M140 210C150 190 176 182 196 186L190 212Z" fill="#ffe97a"/>
 <circle cx="168" cy="252" r="15" fill="#0b0c10"/><circle cx="232" cy="252" r="15" fill="#0b0c10"/>
-<circle cx="174" cy="246" r="5" fill="#eefaf7"/><circle cx="238" cy="246" r="5" fill="#eefaf7"/>
+<circle cx="174" cy="246" r="5" fill="#ffffff"/><circle cx="238" cy="246" r="5" fill="#ffffff"/>
 <path d="M176 276L224 276L216 296L184 296Z" fill="#ff8a12"/><path d="M176 276L224 276L220 284L180 284Z" fill="#ffab3a"/>
-<ellipse cx="138" cy="280" rx="14" ry="8" fill="#ff8fbd"/><ellipse cx="262" cy="280" rx="14" ry="8" fill="#ff8fbd"/>
-<path d="M126 186L200 60L274 186Z" fill="#0c4752"/><path d="M126 186L200 60L200 186Z" fill="#17707e"/>
-<polygon points="134,174 266,174 274,190 126,190" fill="#e0ab45"/><polygon points="200,98 208,112 200,126 192,112" fill="#eefaf7"/>
-<circle cx="200" cy="364" r="40" fill="#9ff7da"/><path d="M162 360C178 346 192 372 208 356S232 350 240 356" fill="none"/><path d="M200 324V404" fill="none"/>
+<ellipse cx="138" cy="280" rx="14" ry="8" fill="#ff5a6e"/><ellipse cx="262" cy="280" rx="14" ry="8" fill="#ff5a6e"/>
+<path d="M126 186L200 60L274 186Z" fill="#d62839"/><path d="M126 186L200 60L200 186Z" fill="#f05a64"/>
+<polygon points="128,170 272,170 280,194 120,194" fill="#ffffff"/><circle cx="200" cy="62" r="14" fill="#ffffff"/><polygon points="200,104 208,118 200,132 192,118" fill="#ffd447"/>
+<circle cx="200" cy="364" r="40" fill="#cfeeff"/><path d="M162 360C178 346 192 372 208 356S232 350 240 356" fill="none"/><path d="M200 324V404" fill="none"/>
 <path d="M164 380C150 360 152 340 166 334L178 350Z" fill="#ffc200"/><path d="M236 380C250 360 248 340 234 334L222 350Z" fill="#ffc200"/>
 </g>
 <path d="M50 440L50 190A150 150 0 0 1 350 190L350 440" fill="none" stroke="#e0ab45" stroke-width="8"/>
-<path d="M36 440L36 190A164 164 0 0 1 364 190L364 440" fill="none" stroke="#0c4752" stroke-width="6"/>
+<path d="M36 440L36 190A164 164 0 0 1 364 190L364 440" fill="none" stroke="#1e8f4e" stroke-width="6"/>
 <rect x="30" y="436" width="340" height="16" rx="3" fill="#e0ab45"/>`;
 }
 $('#skysvg').innerHTML=duck(true);
@@ -254,7 +261,7 @@ function setQ(i){
 function rangeFill(el){el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%')}
 $('#bt').addEventListener('input',e=>{st.battery=+e.target.value;$('#bv').textContent=st.battery;rangeFill(e.target)});
 $('#tb').addEventListener('input',e=>{st.calls=+e.target.value;$('#tv').textContent=st.calls+(st.calls===40?'+':'');$('#tvs').textContent=plural(st.calls,['созвон','созвона','созвонов']);rangeFill(e.target)});
-const cup='<svg width="28" height="30" viewBox="0 0 28 30"><path d="M3 9h17v10a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7Z" fill="#6ff2c4"/><path d="M20 12h2a4 4 0 0 1 0 8h-2" fill="none" stroke="#6ff2c4" stroke-width="2.4"/><path d="M8 2c-2 2 2 3 0 5M14 2c-2 2 2 3 0 5" stroke="#ff8fbd" stroke-width="1.8" fill="none"/></svg>';
+const cup='<svg width="28" height="30" viewBox="0 0 28 30"><path d="M3 9h17v10a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7Z" fill="#ffd447"/><path d="M20 12h2a4 4 0 0 1 0 8h-2" fill="none" stroke="#ffd447" stroke-width="2.4"/><path d="M8 2c-2 2 2 3 0 5M14 2c-2 2 2 3 0 5" stroke="#ff5a6e" stroke-width="1.8" fill="none"/></svg>';
 function setCoffee(v){st.coffee=clamp(v,0,12);$('#cv').textContent=st.coffee;$('#cups').innerHTML=st.coffee?cup.repeat(st.coffee):'<span class="note">Чистая энергия, без допинга</span>'}
 $('#cm').onclick=()=>setCoffee(st.coffee-1);$('#cp').onclick=()=>setCoffee(st.coffee+1);
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$('#ws').value=b.dataset.w;syncChips()});
@@ -334,7 +341,7 @@ function compute(){
 function build(){
   R=compute();const n=esc(st.name),w=esc(st.wish);
   const Q=['I','II','III','IV'];
-  $('#rep').innerHTML=`
+  $('#rep').innerHTML=`<div class="garland" aria-hidden="true"></div>
   <div class="card head" style="margin-top:0">
     <p class="kicker">Data Report 2027 · объект: ${n}</p>
     <h1>Кластер «${R.cl}»</h1>
@@ -419,12 +426,12 @@ function drawLuck(){
   const area=`${d}L${X(11)} ${H-b}L${X(0)} ${H-b}Z`;
   const pk=p[R.peak],anc=R.peak<2?'start':R.peak>9?'end':'middle';
   const narrow=W<420;
-  s.innerHTML=`${[50,75].map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f5560" stroke-dasharray="3 5"/><text x="${W-r}" y="${Y(v)-5}" text-anchor="end" fill="#a9c4c9" font-size="12">${v}</text>`).join('')}
-  <line x1="${l}" x2="${W-r}" y1="${H-b}" y2="${H-b}" stroke="#1f5560"/>
-  <path d="${area}" fill="#6ff2c4" opacity=".16"/><path d="${d}" fill="none" stroke="#6ff2c4" stroke-width="2.5"/>
-  ${p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${i===R.peak?7:i===R.an?5:3}" fill="${i===R.peak?'#ff8fbd':'#6ff2c4'}" stroke="#0c2a33" stroke-width="${i===R.peak?3:0}"/>`).join('')}
-  <text x="${pk[0]}" y="${pk[1]-15}" text-anchor="${anc}" fill="#ff8fbd" font-size="14" font-weight="800" style="paint-order:stroke;stroke:#0c2a33;stroke-width:4px">пик · ${R.luck[R.peak]}</text>
-  ${MON.map((m,i)=>narrow&&i%2?'':`<text x="${X(i)}" y="${H-7}" text-anchor="${i===0?'start':i===11?'end':'middle'}" fill="${i===R.peak?'#ff8fbd':'#a9c4c9'}" font-size="12" font-weight="${i===R.peak?800:600}">${m}</text>`).join('')}`;
+  s.innerHTML=`${[50,75].map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2f55b0" stroke-dasharray="3 5"/><text x="${W-r}" y="${Y(v)-5}" text-anchor="end" fill="#cdd8ff" font-size="12">${v}</text>`).join('')}
+  <line x1="${l}" x2="${W-r}" y1="${H-b}" y2="${H-b}" stroke="#2f55b0"/>
+  <path d="${area}" fill="#ffd447" opacity=".16"/><path d="${d}" fill="none" stroke="#ffd447" stroke-width="2.5"/>
+  ${p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${i===R.peak?7:i===R.an?5:3}" fill="${i===R.peak?'#ff5a6e':'#ffd447'}" stroke="#13307a" stroke-width="${i===R.peak?3:0}"/>`).join('')}
+  <text x="${pk[0]}" y="${pk[1]-15}" text-anchor="${anc}" fill="#ff5a6e" font-size="14" font-weight="800" style="paint-order:stroke;stroke:#13307a;stroke-width:4px">пик · ${R.luck[R.peak]}</text>
+  ${MON.map((m,i)=>narrow&&i%2?'':`<text x="${X(i)}" y="${H-7}" text-anchor="${i===0?'start':i===11?'end':'middle'}" fill="${i===R.peak?'#ff5a6e':'#cdd8ff'}" font-size="12" font-weight="${i===R.peak?800:600}">${m}</text>`).join('')}`;
 }
 function drawRadar(){
   const s=$('#rd');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
@@ -432,12 +439,12 @@ function drawRadar(){
   const ang=i=>-Math.PI/2+i*2*Math.PI/n,P=(i,v)=>[cx+Math.cos(ang(i))*rad*v,cy+Math.sin(ang(i))*rad*v];
   const ring=k=>R.radar.map((_,i)=>P(i,k).join(',')).join(' ');
   const shape=R.radar.map((a,i)=>P(i,a[1]/10).join(',')).join(' ');
-  s.innerHTML=`${[.25,.5,.75,1].map(k=>`<polygon points="${ring(k)}" fill="none" stroke="#1f5560" stroke-width="1.5"/>`).join('')}
-  ${R.radar.map((_,i)=>{const q=P(i,1);return `<line x1="${cx}" y1="${cy}" x2="${q[0]}" y2="${q[1]}" stroke="#1f5560" stroke-width="1.5"/>`}).join('')}
-  <polygon points="${shape}" fill="#ff8fbd" opacity=".22"/><polygon points="${shape}" fill="none" stroke="#ff8fbd" stroke-width="2.5" stroke-linejoin="round"/>
-  ${R.radar.map((a,i)=>{const q=P(i,a[1]/10);return `<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="#eefaf7"/>`}).join('')}
+  s.innerHTML=`${[.25,.5,.75,1].map(k=>`<polygon points="${ring(k)}" fill="none" stroke="#2f55b0" stroke-width="1.5"/>`).join('')}
+  ${R.radar.map((_,i)=>{const q=P(i,1);return `<line x1="${cx}" y1="${cy}" x2="${q[0]}" y2="${q[1]}" stroke="#2f55b0" stroke-width="1.5"/>`}).join('')}
+  <polygon points="${shape}" fill="#ff5a6e" opacity=".22"/><polygon points="${shape}" fill="none" stroke="#ff5a6e" stroke-width="2.5" stroke-linejoin="round"/>
+  ${R.radar.map((a,i)=>{const q=P(i,a[1]/10);return `<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="#ffffff"/>`}).join('')}
   ${R.radar.map((a,i)=>{const c=Math.cos(ang(i)),q=P(i,1.13),anc=Math.abs(c)<.2?'middle':c>0?'start':'end';const lines=a[0].split('|');const top=Math.sin(ang(i))<-.9;const y0=top?q[1]-lines.length*15:q[1]-(lines.length-1)*7;
-    return `<text text-anchor="${anc}" font-size="13" fill="#eefaf7" font-weight="700">${lines.map((t,k)=>`<tspan x="${q[0]}" y="${y0+k*15}">${t}${k===lines.length-1?` <tspan fill="#ff8fbd" font-weight="800">${a[1]}</tspan>`:''}</tspan>`).join('')}</text>`}).join('')}`;
+    return `<text text-anchor="${anc}" font-size="13" fill="#ffffff" font-weight="700">${lines.map((t,k)=>`<tspan x="${q[0]}" y="${y0+k*15}">${t}${k===lines.length-1?` <tspan fill="#ff5a6e" font-weight="800">${a[1]}</tspan>`:''}</tspan>`).join('')}</text>`}).join('')}`;
 }
 const ro=new ResizeObserver(()=>{if(R){drawLuck();drawRadar()}});ro.observe(document.body);
 
@@ -464,21 +471,21 @@ async function makeCard(){
   try{await Promise.all([document.fonts.load('700 80px Unbounded'),document.fonts.load('700 40px Manrope')])}catch(e){}
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
   const UF='Unbounded, Manrope, sans-serif',MF='Manrope, sans-serif';
-  c.fillStyle='#061019';c.fillRect(0,0,W,H);
+  c.fillStyle='#0a1a4a';c.fillRect(0,0,W,H);
   seed=hash(st.name+'card');for(let i=0;i<120;i++){c.globalAlpha=rnd()*.45+.15;c.fillStyle='#fff';c.beginPath();c.arc(ri(0,W),ri(0,H),rnd()*2.6+.6,0,7);c.fill()}
   c.globalAlpha=1;
   const img=await duckImage();
   if(img){try{c.drawImage(img,W-470,H-560,430,494)}catch(e){}}
   c.textAlign='left';const L=84,MW=W-168;let y=140;
-  c.fillStyle='#6ff2c4';c.font=`700 36px ${MF}`;c.fillText('Персональный Data Report 2027',L,y);
+  c.fillStyle='#ffd447';c.font=`700 36px ${MF}`;c.fillText('Персональный Data Report 2027',L,y);
   y+=112;c.fillStyle='#fff';c.font=`700 76px ${UF}`;for(const l of wrap(c,st.name,MW).slice(0,2)){c.fillText(l,L,y);y+=92}
-  y+=6;c.fillStyle='#a9c4c9';c.font=`700 36px ${MF}`;c.fillText(`${R.sign} · кластер`,L,y);
+  y+=6;c.fillStyle='#cdd8ff';c.font=`700 36px ${MF}`;c.fillText(`${R.sign} · кластер`,L,y);
   y+=64;c.fillStyle='#fff';c.font=`700 50px ${UF}`;for(const l of wrap(c,`«${R.cl}»`,MW)){c.fillText(l,L,y);y+=62}
-  y+=170;c.fillStyle='#ff8fbd';c.font=`700 190px ${UF}`;c.fillText(`${R.chance}%`,L-8,y);
+  y+=170;c.fillStyle='#ff5a6e';c.font=`700 190px ${UF}`;c.fillText(`${R.chance}%`,L-8,y);
   y+=66;c.fillStyle='#fff';c.font=`700 40px ${MF}`;for(const l of wrap(c,`вероятность «${st.wish}»`,470)){c.fillText(l,L,y);y+=50}
-  y+=24;c.fillStyle='#a9c4c9';c.font=`700 34px ${MF}`;c.fillText(`Пик удачи: ${MONN[R.peak]}`,L,y);
+  y+=24;c.fillStyle='#cdd8ff';c.font=`700 34px ${MF}`;c.fillText(`Пик удачи: ${MONN[R.peak]}`,L,y);
   y+=48;for(const l of wrap(c,`Тотем: ${R.tot[0]}`,470)){c.fillText(l,L,y);y+=44}
-  c.fillStyle='#ff8fbd';c.font=`800 30px ${MF}`;c.fillText('Точность модели: 146%',L,1280);
+  c.fillStyle='#ff5a6e';c.font=`800 30px ${MF}`;c.fillText('Точность модели: 146%',L,1280);
   return await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png'));
 }
 function showAlt(){
