@@ -106,6 +106,13 @@ body::before{content:"";position:fixed;left:0;right:0;top:-120px;bottom:0;pointe
 main{position:relative;z-index:1}
 @keyframes snow{to{transform:translateY(120px)}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
+.hero.magic{margin:16px 0 18px}
+.hero.magic img{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 4px var(--deep),0 8px 30px rgba(242,193,90,.2)}50%{box-shadow:0 0 0 4px var(--deep),0 8px 60px rgba(242,193,90,.6)}}
+.hero.result{margin:4px auto 6px;max-width:400px}
+.cocoa{display:block;width:100%;height:auto;max-width:260px;margin:0 auto 16px;border-radius:16px;border:2px solid var(--gold)}
+.tot{text-align:center}
+@media(prefers-reduced-motion:reduce){.hero.magic img{animation:none}}
 </style>
 </head>
 <body>
@@ -174,10 +181,11 @@ main{position:relative;z-index:1}
   <div class="row"><button class="ghost" id="back">Назад</button><button class="btn" id="next">Далее</button></div>
 </div></section>
 
-<section class="screen scan" id="scan" hidden><div class="wrap" style="padding-top:44px">
+<section class="screen scan" id="scan" hidden><div class="wrap" style="padding-top:28px">
   <p class="kicker">Обработка данных</p>
   <h1 style="font-size:clamp(28px,7.6vw,36px)">Утка-оракул анализирует ваш год</h1>
-  <div class="bar" style="margin-top:22px"><i id="sbar" style="width:0"></i></div>
+  <figure class="hero magic"><img src="duck-magic.jpg" width="1200" height="800" alt="Утка-оракул колдует над хрустальным шаром с растущим графиком"></figure>
+  <div class="bar" style="margin-top:4px"><i id="sbar" style="width:0"></i></div>
   <ol id="steps"></ol>
 </div></section>
 
@@ -278,7 +286,7 @@ function valid(i){
   if(i===4){st.wish=$('#ws').value.trim();if(!st.wish)return 'Выберите или впишите одно слово.'}
   return '';
 }
-$('#go').onclick=()=>{goal('start');show('quiz');setQ(0);$('#nm').focus()};
+$('#go').onclick=()=>{goal('start');['duck-magic.jpg','duck-result.jpg','duck-cocoa.jpg'].forEach(u=>{const i=new Image();i.src=u});show('quiz');setQ(0);$('#nm').focus()};
 $('#next').onclick=()=>{const e=valid(st.q);if(e){$('#err').textContent=e;return}st.q<4?setQ(st.q+1):runScan()};
 $('#back').onclick=()=>st.q===0?show('intro'):setQ(st.q-1);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#quiz').hidden&&e.target.tagName==='INPUT'){e.preventDefault();$('#next').click()}});
@@ -343,6 +351,7 @@ function build(){
   R=compute();const n=esc(st.name),w=esc(st.wish);
   const Q=['I','II','III','IV'];
   $('#rep').innerHTML=`<div class="garland" aria-hidden="true"></div>
+  <figure class="hero result"><img src="duck-result.jpg" width="900" height="900" alt="Утка-оракул подмигивает и держит свиток «Результат готов!»"></figure>
   <div class="card head" style="margin-top:0">
     <p class="kicker">Data Report 2027 · объект: ${n}</p>
     <h1>Кластер «${R.cl}»</h1>
@@ -391,6 +400,7 @@ function build(){
   </div>
 
   <div class="card tot">
+    <img class="cocoa" src="duck-cocoa.jpg" width="900" height="900" alt="Утка-оракул подмигивает с кружкой какао">
     <p class="kicker">Тотем года</p>
     <p class="big">${R.tot[0]}</p>
     <p class="note" style="margin-top:6px">${R.tot[1]}.</p>
